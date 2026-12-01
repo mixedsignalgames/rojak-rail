@@ -48,14 +48,15 @@
     W = r.width; H = r.height;
     // fill the hero: cover rather than contain, so the network reaches the edges
     S = Math.max(W / 1000, H / 530) * 1.05;
-    OX = (W - 1000 * S) / 2; OY = (H - 530 * S) / 2;
+    // frame the city centre (around Dhoby Ghaut / City Hall), a little right of the page title
+    OX = W * (W > 700 ? 0.62 : 0.5) - 600 * S; OY = H * 0.52 - 430 * S;
     R = Math.max(70, Math.min(140, Math.min(W, H) * 0.2));
   }
   size();
   window.addEventListener("resize", size);
   function P(x, y) { return [OX + x * S, OY + y * S]; }
 
-  var lx = 0, ly = 0, tx = 0, ty = 0, user = -1e9;
+  var start = P(605, 420), lx = start[0], ly = start[1], tx = lx, ty = ly, user = -1e9;
   function aim(e) { var r = canvas.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; user = performance.now(); }
   // mouse follows; on touch screens a tap moves the lens, so the page still scrolls normally
   var hero = canvas.parentNode;
@@ -91,8 +92,10 @@
     var dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (now - user > 2500) {
       var k = now / 1000 * (reduced ? 0.3 : 1);
-      tx = W * 0.62 + Math.cos(k * 0.35) * W * 0.22;
-      ty = H * 0.5 + Math.sin(k * 0.5) * H * 0.25;
+      // drift around the busy centre so the lens always has trains in it
+      var c = P(605, 420);
+      tx = c[0] + Math.cos(k * 0.35) * Math.min(W * 0.16, 260);
+      ty = c[1] + Math.sin(k * 0.5) * Math.min(H * 0.2, 160);
     }
     lx += (tx - lx) * Math.min(1, dt * 6); ly += (ty - ly) * Math.min(1, dt * 6);
     trains.forEach(function (t) { t.s = (t.s + t.v * dt) % (2 * t.l.len); });
