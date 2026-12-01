@@ -2,7 +2,7 @@
 
 See Singapore's MRT running under your feet: an Android AR app, plus a browser version.
 
-- **Page:** https://prempchandran.github.io/rojak-rail/
+- **Page:** https://mixedsignalgames.github.io/rojak-rail/
 - **Web version:** `play/` (Unity WebGL, no AR; a 3D view around Dhoby Ghaut with both games)
 - **Android app:** `download/RojakRail.apk` (v0.1 preview, needs ARCore)
 
