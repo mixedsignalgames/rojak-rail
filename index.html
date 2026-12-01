@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rojak Rail · play in your browser or download for Android</title>
+<meta name="description" content="Rojak Rail: see Singapore's MRT trains running underground, right under your feet. Play the web version or download the Android AR app.">
+<meta property="og:title" content="Rojak Rail">
+<meta property="og:description" content="See the MRT running under your feet. Play in your browser or get the Android AR app.">
+<meta property="og:image" content="assets/icon_1024.png">
+<link rel="icon" href="assets/favicon.png">
+<style>
+  :root { --night:#0D1117; --deep:#161B24; --cream:#F4EFE4; --ink:#1b222c; --muted:#5b6675; --line:#e4ddd0;
+          --ns:#D42E12; --ew:#009645; --ne:#9900AA; --cc:#FA9E0D; --dt:#005EC4; --te:#9D5B25; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--cream); line-height:1.5; }
+  header { background:var(--night); color:var(--cream); padding:30px 20px 40px; text-align:center; position:relative; }
+  header img { width:96px; height:96px; border-radius:22px; display:block; margin:0 auto 14px; }
+  header h1 { margin:0; font-size:32px; letter-spacing:.14em; }
+  header p { margin:6px 0 0; color:#c3ccd8; font-size:16px; }
+  .stripes { display:flex; height:6px; }
+  .stripes i { flex:1; }
+  main { max-width:660px; margin:0 auto; padding:0 18px 48px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px; margin-top:18px; }
+  .hero { margin-top:-24px; text-align:center; }
+  .btn { display:block; text-align:center; text-decoration:none; font-weight:700; font-size:18px; border-radius:12px; padding:16px; margin-top:12px; }
+  .btn.play { background:var(--night); color:var(--cream); }
+  .btn.apk { background:var(--ns); color:#fff; }
+  .btn.alt { background:var(--cream); color:var(--night); border:1.5px solid var(--night); font-size:16px; padding:12px; }
+  .meta { color:var(--muted); font-size:13px; margin-top:6px; }
+  .two { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(260px,100%),1fr)); gap:12px; text-align:left; }
+  .two > div { border:1px solid var(--line); border-radius:12px; padding:14px; }
+  .two h3 { margin:0 0 4px; font-size:16px; color:var(--night); }
+  h2 { font-size:19px; margin:0 0 10px; color:var(--night); }
+  ol, ul { padding-left:22px; margin:8px 0 0; }
+  li { margin:6px 0; }
+  .step { display:inline-block; background:var(--cc); color:var(--night); font-weight:800; border-radius:999px; width:26px; height:26px; text-align:center; line-height:26px; margin-right:8px; font-size:14px; }
+  .note { background:#fff6e2; border-left:4px solid var(--cc); padding:10px 12px; border-radius:8px; font-size:14px; margin-top:10px; }
+  .modes { display:grid; gap:10px; margin-top:6px; }
+  .mode { border-left:5px solid var(--dt); padding:6px 12px; }
+  .mode.ghost { border-color:var(--ne); }
+  .mode.lc { border-color:var(--ew); }
+  .mode b { display:block; }
+  footer { text-align:center; color:var(--muted); font-size:13px; padding:10px 18px 30px; }
+  code { background:#f1ece2; padding:1px 5px; border-radius:4px; font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/icon.png" alt="Rojak Rail icon: six MRT line colours bending down beneath the street">
+  <h1>ROJAK RAIL</h1>
+  <p>See the MRT running under your feet</p>
+</header>
+<div class="stripes" aria-hidden="true"><i style="background:var(--ns)"></i><i style="background:var(--ew)"></i><i style="background:var(--ne)"></i><i style="background:var(--cc)"></i><i style="background:var(--dt)"></i><i style="background:var(--te)"></i></div>
+<main>
+
+  <section class="card hero">
+    <p style="margin:0">Hold up your phone and see Singapore's MRT tunnels and trains in AR, right beneath the street you're standing on. Then play two games on the real network: hunt ghost trains, or run a line yourself.</p>
+    <div class="two" style="margin-top:14px">
+      <div>
+        <h3>Try it now in your browser</h3>
+        <div class="meta" style="margin-top:0">No install. A 3D view around Dhoby Ghaut, with both games. Best on a laptop.</div>
+        <a class="btn play" href="play/">Play in your browser</a>
+        <div class="meta">About 20 MB to load · Chrome, Edge, Firefox or Safari</div>
+      </div>
+      <div>
+        <h3>Get the AR app</h3>
+        <div class="meta" style="margin-top:0">The full experience: the tunnels in AR where you stand.</div>
+        <a class="btn apk" href="download/RojakRail.apk">Download for Android</a>
+        <div class="meta">v0.1 preview · 40 MB · Android 7.1+ with ARCore · use Wi-Fi</div>
+      </div>
+    </div>
+    <div class="note" style="text-align:left">This is a student test build, so it isn't on the Play Store. Android will ask you to allow installing it from your browser; that's expected.</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="step">1</span>Install the Android app</h2>
+    <ol>
+      <li>On this page, on your phone, tap <b>Download for Android</b>.</li>
+      <li>Open the downloaded <code>RojakRail.apk</code>. If Android asks, allow your browser to <b>install unknown apps</b>, then tap <b>Install</b>.</li>
+      <li>Open <b>Rojak Rail</b> and allow <b>camera</b> and <b>location</b>. Location is how the app knows which tunnels are under you; it stays on your phone.</li>
+      <li>If Play Protect warns about an unknown developer, tap <b>More details → Install anyway</b>.</li>
+    </ol>
+    <div class="note">Your phone needs <b>Google Play Services for AR</b> (most recent Android phones have it). If the app asks to install it, say yes.</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="step">2</span>Try it (about 10 minutes)</h2>
+    <div class="modes">
+      <div class="mode"><b>Explore</b>Stand outside near an MRT line, hold the phone up and look down. Tap a train to see where it's heading, or a station to see how deep it is. Use <b>Tunnels</b> to show or hide them, and <b>Recentre</b> if they drift.</div>
+      <div class="mode ghost"><b>Ghost Line</b>Tap <b>Play → Start Ghost Line</b>. The radar says where a ghost train will pass. Walk to the street above it, <b>stand still</b> and point your phone at it until it's caught. There are 9 ghosts to collect.</div>
+      <div class="mode lc"><b>Line Controller</b>Tap <b>Play → Start Line Controller</b>. Run a line for a 30-minute shift (played fast). Late trains find more people waiting and fall further behind, so <b>hold</b> trains, <b>skip</b> stops and send out <b>spares</b> to keep the gaps even.</div>
+    </div>
+    <div class="note">In the browser, drag to look around, scroll or pinch to zoom, and right-drag (or two fingers) to move the cyan "you" marker.</div>
+  </section>
+
+  <section class="card">
+    <h2>Tell Prem</h2>
+    <ul>
+      <li>Did the tunnels line up with the real streets around you?</li>
+      <li>Which was more fun, Ghost Line or Line Controller? Why?</li>
+      <li>Where did you get stuck or confused?</li>
+      <li>Did the web version run smoothly on your device?</li>
+    </ul>
+    <p class="meta">Phone model and Android version help too.</p>
+  </section>
+
+  <section class="card">
+    <h2>Good to know</h2>
+    <ul>
+      <li><b>The trains are simulated.</b> LTA doesn't publish where MRT trains are in real time, so Rojak Rail runs them from the clock with realistic gaps, speeds and station stops. They're "ghost trains", which is the idea behind the game.</li>
+      <li>Tunnel routes and stations: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Tunnel depths are estimates.</li>
+      <li>Phone GPS and compass can be 5–20 m and 10–20° off, so the tunnels may sit a little to one side. Tap <b>Recentre</b>.</li>
+      <li>Stay aware of traffic. The ghost catch meter only fills while you're standing still.</li>
+      <li>Rojak Rail doesn't collect or upload anything. Your ghost collection and scores stay on your device.</li>
+      <li>Not affiliated with LTA, SMRT or SBS Transit.</li>
+    </ul>
+  </section>
+
+</main>
+<footer>Rojak Rail · created by PREM CHANDRAN · SCTP Immersive Experience Design (MAGES × SUTD) 2026</footer>
+</body>
+</html>
